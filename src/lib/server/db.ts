@@ -10,6 +10,25 @@ const todos: Todo[] = [
     { id: 3, title: 'Deploy the app', done: false }
 ];
 
+let nextId = todos.length + 1;
+
 export function getTodos(): Todo[] {
     return todos;
+}
+
+export function addTodo(title: string): Todo {
+    const newTodo: Todo = {
+        id: nextId++,
+        title,
+        done: false
+    };
+    todos.push(newTodo);
+    return newTodo;
+}
+
+export function toggleTodo(id: number): void {
+    const todo = todos.find(todo => todo.id === id);
+    if (todo) {
+        todo.done = !todo.done;
+    }
 }
