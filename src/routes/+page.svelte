@@ -1,15 +1,8 @@
 <script lang="ts">
-    type Todo = {
-        id: number;
-        title: string;
-        done: boolean;
-    }
+    let { data } = $props();
 
-    const todos = $state<Todo[]>([
-        { id: 1, title: 'Learn Svelte', done: false },
-        { id: 2, title: 'Build a Svelte app', done: false },
-        { id: 3, title: 'Deploy the app', done: false }
-    ]);
+    // dataは読み取り専用なので、$stateを使って書き込み可能な状態に変換する
+    const todos = $state(data.todos);
 
     let newTitle = $state<string>('');
     let nextId = $state<number>(todos.length + 1);
